@@ -6,6 +6,7 @@ import TaskList from "./components/TaskList";
 
 function App() {
   const [tasks, setTasks] = useState([]);
+  const [editingTask, setEditingTask] = useState(null);
 
   const fetchTasks = async () => {
     try {
@@ -19,28 +20,37 @@ function App() {
   useEffect(() => {
     fetchTasks();
   }, []);
+
   const deleteTask = async (id) => {
-  try {
-    await API.delete(`/tasks/${id}`);
-    fetchTasks();
-  } catch (error) {
-    console.error("Error deleting task:", error);
-  }
-};
+    try {
+      await API.delete(`/tasks/${id}`);
+      fetchTasks();
+    } catch (error) {
+      console.error("Error deleting task:", error);
+    }
+  };
+
+  const editTask = (task) => {
+    setEditingTask(task);
+  };
 
   return (
-    <div style={{ padding: "30px" }}>
-      <h1>📋 Task Tracker</h1>
+    <div className="app">
+      <div className="container">
+        <h1>📋 Task Tracker</h1>
 
-      <TaskForm fetchTasks={fetchTasks} />
+        <TaskForm
+          fetchTasks={fetchTasks}
+          editingTask={editingTask}
+          setEditingTask={setEditingTask}
+        />
 
-      <hr />
-
-     <TaskList
-  tasks={tasks}
-  deleteTask={deleteTask}
-/>
-
+        <TaskList
+          tasks={tasks}
+          deleteTask={deleteTask}
+          editTask={editTask}
+        />
+      </div>
     </div>
   );
 }

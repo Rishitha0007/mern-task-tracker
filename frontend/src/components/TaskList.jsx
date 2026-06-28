@@ -1,6 +1,6 @@
 import TaskCard from "./TaskCard";
 
-function TaskList({ tasks, deleteTask }) {
+function TaskList({ tasks, deleteTask, editTask }) {
   return (
     <div>
       <h2>All Tasks</h2>
@@ -13,6 +13,7 @@ function TaskList({ tasks, deleteTask }) {
   key={task._id}
   task={task}
   deleteTask={deleteTask}
+  editTask={editTask}
 />
         ))
       )}

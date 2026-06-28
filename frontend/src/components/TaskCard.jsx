@@ -1,34 +1,39 @@
-function TaskCard({ task, deleteTask }) {
+function TaskCard({ task, deleteTask, editTask }) {
   return (
-    <div
-      style={{
-        border: "1px solid #ccc",
-        padding: "15px",
-        marginBottom: "15px",
-        borderRadius: "8px",
-      }}
-    >
-      <h3>{task.title}</h3>
+    <div className="task-card">
+      <div className="task-header">
+        <h3>{task.title}</h3>
 
-      <p>{task.description}</p>
+        <span
+          className={
+            task.status === "Completed"
+              ? "status completed"
+              : "status pending"
+          }
+        >
+          {task.status}
+        </span>
+      </div>
 
-      <p>
-        <strong>Status:</strong> {task.status}
-        <button
-  onClick={() => deleteTask(task._id)}
-  style={{
-    backgroundColor: "red",
-    color: "white",
-    border: "none",
-    padding: "8px 12px",
-    borderRadius: "5px",
-    cursor: "pointer",
-    marginTop: "10px",
-  }}
->
-  🗑 Delete
-</button>
+      <p className="task-description">
+        {task.description || "No description provided"}
       </p>
+
+      <div className="task-buttons">
+        <button
+          className="edit-btn"
+          onClick={() => editTask(task)}
+        >
+          ✏️ Edit
+        </button>
+
+        <button
+          className="delete-btn"
+          onClick={() => deleteTask(task._id)}
+        >
+          🗑 Delete
+        </button>
+      </div>
     </div>
   );
 }
